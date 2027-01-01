@@ -2,7 +2,7 @@ allowBuilds:
   "@swc/core": false
   core-js: false
   esbuild: false
-  sharp: false
+  sharp: true
 audit:
   level: high
 autoInstallPeers: true
