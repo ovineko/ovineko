@@ -33,6 +33,8 @@ pnpm build
 
 ### Testing
 
+Run `pnpm test` from the repository root to test all packages with a test script. GitHub Actions runs the same command for pull requests into `main` and pushes to `main`.
+
 ```bash
 # Run tests in a specific package
 cd packages/react-router
