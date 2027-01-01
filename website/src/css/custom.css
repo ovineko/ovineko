@@ -47,7 +47,7 @@
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
+[data-theme="dark"] {
   /* Golden becomes primary in dark mode */
   --ifm-color-primary: #d4a574; /* Golden tan */
   --ifm-color-primary-dark: #c9975c; /* Darker golden */
@@ -93,11 +93,11 @@
   border-bottom: 1px solid rgb(59 47 47 / 10%);
 }
 
-[data-theme='light'] .navbar {
+[data-theme="light"] .navbar {
   background-color: #fdfcfa; /* Very light cream */
 }
 
-[data-theme='dark'] .navbar {
+[data-theme="dark"] .navbar {
   border-bottom-color: rgb(212 165 116 / 10%);
 }
 
@@ -117,7 +117,7 @@
 }
 
 /* Dark theme improvements */
-[data-theme='dark'] .hero__subtitle {
+[data-theme="dark"] .hero__subtitle {
   color: var(--ifm-color-primary) !important;
 }
 
@@ -128,7 +128,7 @@
   color: #8b7355 !important;
 }
 
-[data-theme='dark'] .DocSearch-Commands-Key {
+[data-theme="dark"] .DocSearch-Commands-Key {
   background: linear-gradient(180deg, #3b2f2f, #2e2a28) !important;
   border-color: rgb(212 165 116 / 20%) !important;
   box-shadow: 0 1px 0 rgb(212 165 116 / 30%) !important;
@@ -140,7 +140,7 @@
   box-shadow: none !important;
 }
 
-[data-theme='dark'] .DocSearch-Form {
+[data-theme="dark"] .DocSearch-Form {
   border-bottom-color: rgb(212 165 116 / 25%) !important;
 }
 
@@ -149,7 +149,7 @@
   box-shadow: none !important;
 }
 
-[data-theme='dark'] .DocSearch-Footer {
+[data-theme="dark"] .DocSearch-Footer {
   border-top-color: rgb(212 165 116 / 15%) !important;
 }
 
@@ -157,7 +157,7 @@
   color: #a37740 !important;
 }
 
-[data-theme='dark'] .DocSearch-Hit-path {
+[data-theme="dark"] .DocSearch-Hit-path {
   color: #b09070 !important;
 }
 
@@ -166,16 +166,16 @@
   color: #8b7355 !important;
 }
 
-[data-theme='dark'] .DocSearch-Commands-Key + span,
-[data-theme='dark'] .DocSearch-Label {
+[data-theme="dark"] .DocSearch-Commands-Key + span,
+[data-theme="dark"] .DocSearch-Label {
   color: #b09070 !important;
 }
 
-.DocSearch-Hit[aria-selected='true'] a {
+.DocSearch-Hit[aria-selected="true"] a {
   background: rgb(212 165 116 / 20%) !important;
 }
 
-[data-theme='dark'] .DocSearch-Hit[aria-selected='true'] a {
+[data-theme="dark"] .DocSearch-Hit[aria-selected="true"] a {
   background: rgb(212 165 116 / 25%) !important;
 }
 
@@ -191,13 +191,13 @@
   color: #3b2f2f !important;
 }
 
-[data-theme='dark'] .DocSearch-Button {
+[data-theme="dark"] .DocSearch-Button {
   background: rgb(212 165 116 / 10%) !important;
   border-color: rgb(212 165 116 / 20%) !important;
   color: #b09070 !important;
 }
 
-[data-theme='dark'] .DocSearch-Button:hover {
+[data-theme="dark"] .DocSearch-Button:hover {
   background: rgb(212 165 116 / 18%) !important;
   box-shadow: none !important;
   color: #e3e3e3 !important;
@@ -210,7 +210,7 @@
   color: #8b7355 !important;
 }
 
-[data-theme='dark'] .DocSearch-Button-Key {
+[data-theme="dark"] .DocSearch-Button-Key {
   background: rgb(212 165 116 / 12%) !important;
   border-color: rgb(212 165 116 / 25%) !important;
   color: #b09070 !important;

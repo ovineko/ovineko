@@ -7,6 +7,7 @@
       "dependencyTypes": [
         "peer"
       ],
+      "label": "use caret range for all peerDependencies",
       "packages": [
         "**"
       ],
@@ -17,8 +18,10 @@
         "**"
       ],
       "dependencyTypes": [
-        "!peer"
+        "!peer",
+        "!local"
       ],
+      "label": "use exact versions for regular dependencies",
       "packages": [
         "**"
       ],

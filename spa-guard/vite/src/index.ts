@@ -11,11 +11,18 @@ import { fileURLToPath } from "node:url";
 import { name } from "../package.json";
 
 export interface VitePluginOptions extends Options {
-  /** Directory to write the external script file (defaults to vite's build.outDir). */
+  /**
+   * Directory to write the external script file (defaults to vite's build.outDir).
+   */
   externalScriptDir?: string;
-  /** Script injection mode. 'inline' (default) embeds the script; 'external' writes a content-hashed file. */
+  /**
+   * Script injection mode. 'inline' (default) embeds the script; 'external' writes a content-hashed
+   * file.
+   */
   mode?: "external" | "inline";
-  /** Public URL prefix for the external script (defaults to '/'). */
+  /**
+   * Public URL prefix for the external script (defaults to '/').
+   */
   publicPath?: string;
   trace?: boolean;
 }

@@ -18,8 +18,8 @@ import {
 } from "./errorDispatchers";
 
 /**
- * Helper: capture the next unhandled rejection via process.on("unhandledRejection").
- * In Node/happy-dom, void Promise.reject() fires on process, not window.
+ * Helper: capture the next unhandled rejection via process.on("unhandledRejection"). In
+ * Node/happy-dom, void Promise.reject() fires on process, not window.
  */
 function captureUnhandledRejection(): Promise<unknown> {
   return new Promise((resolve) => {

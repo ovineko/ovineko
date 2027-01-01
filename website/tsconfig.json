@@ -1,8 +1,4 @@
 {
-  // This file is not used in compilation. It is here just for a nice editor experience.
-  // Inlined from @docusaurus/tsconfig@3.10.1 minus `baseUrl`: removed in TS7, rejected by
-  // oxlint/tsgolint. `paths` is declared here so `@site/*` resolves against website/ instead
-  // of the directory of the extended config.
   "compilerOptions": {
     "allowJs": true,
     "esModuleInterop": true,

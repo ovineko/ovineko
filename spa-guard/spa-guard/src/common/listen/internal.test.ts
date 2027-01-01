@@ -95,34 +95,35 @@ interface CapturedHandlers {
   "vite:preloadError"?: (event: any) => void;
 }
 
-const createMockLogger = () => ({
-  beaconSendFailed: vi.fn(),
-  capturedError: vi.fn(),
-  error: vi.fn(),
-  fallbackAlreadyShown: vi.fn(),
-  fallbackInjectFailed: vi.fn(),
-  fallbackTargetNotFound: vi.fn(),
-  log: vi.fn(),
-  logEvent: vi.fn(),
-  noBeaconEndpoint: vi.fn(),
-  noFallbackConfigured: vi.fn(),
-  reloadAlreadyScheduled: vi.fn(),
-  retryCycleStarting: vi.fn(),
-  retrySchedulingReload: vi.fn(),
-  versionChangeDetected: vi.fn(),
-  versionCheckAlreadyRunning: vi.fn(),
-  versionCheckDisabled: vi.fn(),
-  versionCheckFailed: vi.fn(),
-  versionCheckHttpError: vi.fn(),
-  versionCheckParseError: vi.fn(),
-  versionCheckPaused: vi.fn(),
-  versionCheckRequiresEndpoint: vi.fn(),
-  versionCheckResumed: vi.fn(),
-  versionCheckResumedImmediate: vi.fn(),
-  versionCheckStarted: vi.fn(),
-  versionCheckStopped: vi.fn(),
-  warn: vi.fn(),
-} satisfies Logger);
+const createMockLogger = () =>
+  ({
+    beaconSendFailed: vi.fn(),
+    capturedError: vi.fn(),
+    error: vi.fn(),
+    fallbackAlreadyShown: vi.fn(),
+    fallbackInjectFailed: vi.fn(),
+    fallbackTargetNotFound: vi.fn(),
+    log: vi.fn(),
+    logEvent: vi.fn(),
+    noBeaconEndpoint: vi.fn(),
+    noFallbackConfigured: vi.fn(),
+    reloadAlreadyScheduled: vi.fn(),
+    retryCycleStarting: vi.fn(),
+    retrySchedulingReload: vi.fn(),
+    versionChangeDetected: vi.fn(),
+    versionCheckAlreadyRunning: vi.fn(),
+    versionCheckDisabled: vi.fn(),
+    versionCheckFailed: vi.fn(),
+    versionCheckHttpError: vi.fn(),
+    versionCheckParseError: vi.fn(),
+    versionCheckPaused: vi.fn(),
+    versionCheckRequiresEndpoint: vi.fn(),
+    versionCheckResumed: vi.fn(),
+    versionCheckResumedImmediate: vi.fn(),
+    versionCheckStarted: vi.fn(),
+    versionCheckStopped: vi.fn(),
+    warn: vi.fn(),
+  }) satisfies Logger;
 
 let mockLogger: ReturnType<typeof createMockLogger>;
 

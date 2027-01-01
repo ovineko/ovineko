@@ -6,9 +6,8 @@ import { getOptions } from "@ovineko/spa-guard/_internal";
 type SpinnerProps = Omit<ComponentProps<"div">, "children" | "dangerouslySetInnerHTML">;
 
 /**
- * Renders the spa-guard spinner inside a div.
- * Returns null if spinner is disabled or no content available.
- * All div props forwarded to wrapper element.
+ * Renders the spa-guard spinner inside a div. Returns null if spinner is disabled or no content
+ * available. All div props forwarded to wrapper element.
  */
 export function Spinner(props: SpinnerProps): null | React.ReactElement {
   const opts = getOptions();

@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { eventSubscribersWindowKey } from "../common/constants";
 
 /**
- * Clears the window-level event subscriber set so each test starts with a
- * fresh event system. Without this, subscribers from a previous test's module
- * load would persist and receive events meant for the current test.
+ * Clears the window-level event subscriber set so each test starts with a fresh event system.
+ * Without this, subscribers from a previous test's module load would persist and receive events
+ * meant for the current test.
  */
 const clearWindowSubscribers = (): void => {
   if (typeof globalThis !== "undefined") {

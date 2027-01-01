@@ -47,6 +47,9 @@ export default defineConfig((prev) => {
     "ktfmt",
     "decorder",
     "FEFF",
+    "unrequested",
+    "rollouts",
+    "Kache",
   ];
 
   return {

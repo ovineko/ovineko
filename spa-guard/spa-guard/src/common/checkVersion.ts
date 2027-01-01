@@ -304,7 +304,9 @@ export const stopVersionCheck = (): void => {
   }
 };
 
-/** Reset internal state - exported for testing only */
+/**
+ * Reset internal state - exported for testing only
+ */
 export const _resetForTesting = (): void => {
   stopVersionCheck();
   if (globalThis.window) {

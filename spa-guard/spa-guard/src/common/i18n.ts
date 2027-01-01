@@ -1,12 +1,12 @@
 import type { SpaGuardTranslations } from "../i18n";
 
 /**
- * Apply i18n translations to a virtual container's data-attributed elements.
- * Patches `[data-spa-guard-content]` and `[data-spa-guard-action]` elements,
- * and applies RTL direction if needed.
+ * Apply i18n translations to a virtual container's data-attributed elements. Patches
+ * `[data-spa-guard-content]` and `[data-spa-guard-action]` elements, and applies RTL direction if
+ * needed.
  *
- * Must be called on a virtual (detached) container BEFORE inserting into DOM
- * to avoid flash of untranslated content.
+ * Must be called on a virtual (detached) container BEFORE inserting into DOM to avoid flash of
+ * untranslated content.
  */
 export function applyI18n(container: HTMLElement, t: SpaGuardTranslations): void {
   // Patch data-spa-guard-content elements
@@ -45,8 +45,8 @@ export function applyI18n(container: HTMLElement, t: SpaGuardTranslations): void
 }
 
 /**
- * Read i18n translations from the `<meta name="spa-guard-i18n">` tag.
- * Returns parsed translations or null if the tag is absent or malformed.
+ * Read i18n translations from the `<meta name="spa-guard-i18n">` tag. Returns parsed translations
+ * or null if the tag is absent or malformed.
  */
 export function getI18n(): null | SpaGuardTranslations {
   try {
@@ -65,11 +65,11 @@ export function getI18n(): null | SpaGuardTranslations {
 }
 
 /**
- * Write i18n translations to the `<meta name="spa-guard-i18n">` tag.
- * Creates the tag if it doesn't exist, or updates it if it does.
+ * Write i18n translations to the `<meta name="spa-guard-i18n">` tag. Creates the tag if it doesn't
+ * exist, or updates it if it does.
  *
- * Use this at runtime to dynamically patch the inline fallback/loading UI
- * translations without server-side rendering.
+ * Use this at runtime to dynamically patch the inline fallback/loading UI translations without
+ * server-side rendering.
  */
 export function setTranslations(translations: SpaGuardTranslations): void {
   let el = document.querySelector('meta[name="spa-guard-i18n"]');

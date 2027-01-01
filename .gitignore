@@ -24,6 +24,7 @@
 **/.parcel-cache/
 **/.temp/
 **/.tmp/
+**/__pycache__/
 **/package.json.backup
 
 # Claude Code project files

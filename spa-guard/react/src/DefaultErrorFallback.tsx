@@ -29,9 +29,8 @@ const escapeHtml = (str: string): string =>
 const reloadHandler = () => location.reload();
 
 /**
- * Build final HTML by parsing the template in a virtual container
- * and patching content via data attributes. This is robust against
- * template changes (minification, styling, element order).
+ * Build final HTML by parsing the template in a virtual container and patching content via data
+ * attributes. This is robust against template changes (minification, styling, element order).
  */
 function buildHtml(
   template: string,
@@ -63,7 +62,9 @@ function buildHtml(
 
   if (patches.sections) {
     for (const [key, visible] of Object.entries(patches.sections)) {
-      const el = container.querySelector<HTMLElement>(`[data-spa-guard-section="${CSS.escape(key)}"]`);
+      const el = container.querySelector<HTMLElement>(
+        `[data-spa-guard-section="${CSS.escape(key)}"]`,
+      );
       if (el) {
         el.style.display = visible ? "block" : "none";
       }
@@ -72,7 +73,9 @@ function buildHtml(
 
   if (patches.actions) {
     for (const [key, visible] of Object.entries(patches.actions)) {
-      const el = container.querySelector<HTMLElement>(`[data-spa-guard-action="${CSS.escape(key)}"]`);
+      const el = container.querySelector<HTMLElement>(
+        `[data-spa-guard-action="${CSS.escape(key)}"]`,
+      );
       if (el) {
         el.style.display = visible ? "inline-block" : "none";
       }
@@ -90,9 +93,9 @@ function buildHtml(
 /**
  * Default fallback UI component for error boundaries.
  *
- * Uses two separate HTML templates: one for loading/retrying state
- * and one for error state. Renders via dangerouslySetInnerHTML with
- * virtual container + data attribute patching for dynamic content.
+ * Uses two separate HTML templates: one for loading/retrying state and one for error state. Renders
+ * via dangerouslySetInnerHTML with virtual container + data attribute patching for dynamic
+ * content.
  */
 export const DefaultErrorFallback: React.FC<DefaultErrorFallbackProps> = ({
   error,

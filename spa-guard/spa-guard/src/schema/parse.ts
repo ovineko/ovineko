@@ -16,9 +16,9 @@ export const MAX_STRING_FIELD_LENGTH = 500;
 export const MAX_SERIALIZED_LENGTH = 10_000;
 
 /**
- * Caps a string at the length `parseBeacon` accepts. An over-long field makes the whole
- * beacon unparseable, and `navigator.sendBeacon` cannot observe the rejection — so the
- * report is lost silently. Always pass user- or URL-derived values through this.
+ * Caps a string at the length `parseBeacon` accepts. An over-long field makes the whole beacon
+ * unparseable, and `navigator.sendBeacon` cannot observe the rejection — so the report is lost
+ * silently. Always pass user- or URL-derived values through this.
  */
 export const clampBeaconField = (value: string): string =>
   value.length > MAX_STRING_FIELD_LENGTH ? value.slice(0, MAX_STRING_FIELD_LENGTH) : value;

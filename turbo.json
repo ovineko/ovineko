@@ -3,6 +3,14 @@
   "globalDependencies": [
     "**/.env.*local"
   ],
+  "globalEnv": [
+    "CI",
+    "PORT",
+    "TZ"
+  ],
+  "globalPassThroughEnv": [
+    "DATAMITSU_FARM"
+  ],
   "tasks": {
     "build": {
       "dependsOn": [
@@ -11,10 +19,28 @@
       ],
       "outputs": [
         "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
         ".next/**",
         "!.next/cache/**"
+      ]
+    },
+    "build:lib": {
+      "dependsOn": [
+        "^build:lib"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "test": {
+      "cache": false,
+      "dependsOn": [
+        "^build:lib",
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**"
       ]
     },
     "website#build": {
@@ -24,33 +50,6 @@
       "outputs": [
         "build/**"
       ]
-    },
-    "build:lib": {
-      "dependsOn": [
-        "^build:lib"
-      ],
-      "outputs": [
-        "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
-        ".next/**",
-        "!.next/cache/**"
-      ]
-    },
-    "test": {
-      "dependsOn": [
-        "^build:lib",
-        "^build"
-      ],
-      "outputs": [
-        "coverage/**"
-      ],
-      "cache": false
     }
-  },
-  "globalEnv": [
-    "TZ",
-    "PORT",
-    "CI"
-  ]
+  }
 }
