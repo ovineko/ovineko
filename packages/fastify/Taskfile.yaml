@@ -1,0 +1,7 @@
+tasks:
+  generate:swagger:
+    cmds:
+      - pnpm dm runtime run bun -- example/buildSwagger.ts
+      - pnpm dm fix example/swagger.json
+    desc: Refresh the example OpenAPI document
+version: "3"

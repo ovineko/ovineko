@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": false,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": ".",
+    "sourceMap": false,
+    "types": [
+      "node"
+    ]
+  },
+  "exclude": [
+    "src/**/*.test.tsx*",
+    "node_modules",
+    "dist"
+  ],
+  "extends": "@shibanet0/datamitsu-config/tsconfig/library.json",
+  "include": [
+    "src",
+    "example",
+    "tsdown.config.ts"
+  ]
+}

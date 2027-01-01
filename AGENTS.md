@@ -24,7 +24,7 @@ ovineko/
 │   ├── react-router/           # Type-safe React Router v7 wrapper (valibot validation)
 │   ├── clean-pkg-json/         # Package.json cleanup tool for publishing
 │   ├── datamitsu-config/       # Shared config for datamitsu tooling
-│   └── fastify-base/           # Pre-configured Fastify server with observability
+│   └── fastify/                # Pre-configured Fastify server with observability
 ├── website/                     # Documentation site (Docusaurus)
 ├── turbo.json                  # Turborepo build orchestration config
 ├── pnpm-workspace.yaml         # pnpm workspace configuration

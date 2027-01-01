@@ -34,7 +34,7 @@ This monorepo contains the following packages:
 - **@ovineko/react-router**: Type-safe wrapper for React Router v7 with valibot schema validation, automatic error handling, and typed params
 - **@ovineko/clean-pkg-json**: Zero-config tool to clean package.json before publishing and restore it after
 - **@ovineko/datamitsu-config**: Internal configuration package for datamitsu tooling (linting, formatting, etc.)
-- **@ovineko/fastify-base**: Pre-configured Fastify server with Sentry, Prometheus, OpenTelemetry, healthcheck, and other common integrations
+- **@ovineko/fastify**: Pre-configured Fastify server with Sentry, Prometheus, OpenTelemetry, healthcheck, and other common integrations
 
 **Key directories per package:**
 
@@ -78,7 +78,7 @@ This monorepo contains the following packages:
 
 - **Root**: Contains shared configuration files (turbo.json, datamitsu.ts, eslint.config.mjs, etc.)
 - **spa-guard/**: The spa-guard package family, split into 7 separate packages (core, react, react-router, vite, node, fastify, eslint)
-- **packages/**: Other publishable packages (react-router, clean-pkg-json, datamitsu-config, fastify-base)
+- **packages/**: Other publishable packages (react-router, clean-pkg-json, datamitsu-config, fastify)
 
 ### Type Safety & Validation
 

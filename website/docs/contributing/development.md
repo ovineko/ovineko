@@ -69,6 +69,8 @@ The repository uses **pnpm workspaces** and **Turborepo** for build orchestratio
 
 Each package has its own `package.json`. TypeScript packages also have a `tsconfig.json`, and packages that use Vitest or tsdown have the corresponding tool configuration.
 
+Fastify's example uses Bun through Datamitsu. Run `pnpm --filter @ovineko/fastify dev` to start it in watch mode. Run `pnpm --filter @ovineko/fastify generate:swagger` to refresh `packages/fastify/example/swagger.json` without starting the server.
+
 ## Git Hooks
 
 **lefthook** manages git hooks automatically:
