@@ -41,7 +41,7 @@ export interface OvinekoDocsOptions {
   umami?: false | UmamiOptions;
 }
 
-export interface UmamiOptions {
+interface UmamiOptions {
   src: string;
   websiteId: string;
 }
