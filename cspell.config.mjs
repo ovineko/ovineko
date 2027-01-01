@@ -51,6 +51,7 @@ export default defineConfig((prev) => {
     "unrequested",
     "rollouts",
     "Kache",
+    "libvips",
   ];
 
   return {

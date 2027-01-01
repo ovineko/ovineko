@@ -3,10 +3,10 @@ pre-commit:
   commands:
     datamitsu-init:
       priority: 10
-      run: datamitsu init
+      run: pnpm exec datamitsu init
     datamitsu-ensure-configs:
       priority: 15
-      run: datamitsu config reconcile --create-missing --no-verify-hash
+      run: pnpm exec datamitsu config reconcile --create-missing --no-verify-hash
       stage_fixed: true
     build:lib:
       priority: 20
@@ -16,21 +16,23 @@ pre-commit:
       run: pnpm turbo run test
     datamitsu-check:
       priority: 40
-      run: datamitsu check --file-scoped
+      run: pnpm exec datamitsu check --file-scoped
       stage_fixed: true
   parallel: false
 commit-msg:
   commands:
     lint commit message:
-      run: "datamitsu exec commitlint -- --edit {1}"
+      run: "pnpm exec datamitsu exec commitlint -- --edit {1}"
 post-checkout:
   commands:
     install deps:
       priority: 1
+      env:
+        SHARP_IGNORE_GLOBAL_LIBVIPS: "1"
       run: pnpm i -y
     init datamitsu:
       priority: 2
-      run: datamitsu init
+      run: pnpm exec datamitsu init
     build libs:
       priority: 3
       run: pnpm turbo run build:lib
