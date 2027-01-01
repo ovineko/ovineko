@@ -57,6 +57,8 @@ pnpm dm check --fail-fast=false --output agent
 
 The project uses **datamitsu** to manage linting, formatting, spelling, dependency consistency, and TypeScript checks. Run the tools through `pnpm dm check` rather than invoking individual linters or formatters.
 
+Add project-specific spelling exceptions to the root `cspell-words.txt`, not to the generated CSpell config.
+
 ## Monorepo Structure
 
 The repository uses **pnpm workspaces** and **Turborepo** for build orchestration:
@@ -75,7 +77,7 @@ Fastify's example uses Bun through Datamitsu. Run `pnpm --filter @ovineko/fastif
 
 - **pre-commit**: Runs `datamitsu fix` and `datamitsu lint` on staged files
 - **commit-msg**: Validates commit messages with commitlint
-- **post-checkout**: Runs `pnpm install` when switching branches
+- **post-checkout**: Runs `pnpm install` when switching branches. This step ignores system `libvips` so Sharp can use its bundled version.
 
 ## Publishing a Package
 
