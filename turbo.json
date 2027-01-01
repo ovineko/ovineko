@@ -1,4 +1,7 @@
 {
+  "globalPassThroughEnv": [
+    "DATAMITSU_FARM"
+  ],
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
     "**/.env.*local"
@@ -11,8 +14,6 @@
       ],
       "outputs": [
         "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
         ".next/**",
         "!.next/cache/**"
       ]
@@ -31,8 +32,6 @@
       ],
       "outputs": [
         "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
         ".next/**",
         "!.next/cache/**"
       ]
@@ -49,8 +48,8 @@
     }
   },
   "globalEnv": [
-    "TZ",
+    "CI",
     "PORT",
-    "CI"
+    "TZ"
   ]
 }

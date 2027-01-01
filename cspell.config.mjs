@@ -46,7 +46,7 @@ export default defineConfig((prev) => {
     "UNTHROTTLED",
     "ktfmt",
     "decorder",
-    "FEFF",
+    "FEFF","unrequested","rollouts","Kache"
   ];
 
   return {

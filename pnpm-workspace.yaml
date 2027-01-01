@@ -2,17 +2,15 @@ allowBuilds:
   "@swc/core": false
   core-js: false
   esbuild: false
-  sharp: true
+  sharp: false
 audit:
   level: high
 autoInstallPeers: true
 blockExoticSubdeps: true
 catalog:
-  "@shibanet0/datamitsu-config": 0.6.3
+  "@shibanet0/datamitsu-config": 0.9.0
 dangerouslyAllowAllBuilds: false
 dedupeDirectDeps: true
-dedupePeerDependents: true
-enableGlobalVirtualStore: true
 enablePrePostScripts: false
 engineStrict: true
 hoistPattern: []
@@ -36,6 +34,9 @@ packages:
   - packages/*
   - website
   - spa-guard/*
+permissions:
+  tsdown:
+    skills: false
 preferFrozenLockfile: true
 resolutionMode: lowest-direct
 savePrefix: ""
@@ -47,3 +48,4 @@ unsafePerm: false
 updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
+virtualStoreType: global

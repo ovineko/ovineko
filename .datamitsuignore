@@ -4,3 +4,5 @@
 **/*: actionlint, bearer, gitleaks, golangci-lint, golangci-lint-fmt, grype, harper-cli, helm, knip, lychee, osv-scanner, oxfmt, pre-commit, protolint, ruff, ruff-format, rustfmt, shellcheck, terraform-docs, terragrunt-fmt, tflint, tofu-fmt, trivy, trufflehog, typos, vale, yq-json
 
 **/*: markdownlint-cli2, lychee-offline
+
+**/*: stylelint
