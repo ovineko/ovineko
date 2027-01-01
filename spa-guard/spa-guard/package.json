@@ -64,7 +64,7 @@
   "scripts": {
     "build": "tsdown",
     "build:lib": "pnpm generate:fallback",
-    "generate:fallback": "tsx scripts/generate-fallback.ts",
+    "generate:fallback": "pnpm dm runtime run bun -- scripts/generate-fallback.ts",
     "prepack": "clean-pkg-json clean",
     "postpack": "clean-pkg-json restore",
     "prepublishOnly": "pnpm build",
