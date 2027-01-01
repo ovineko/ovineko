@@ -22,12 +22,12 @@ export default function Home(): ReactNode {
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
   return (
-    <header className={clsx("hero", styles.heroBanner)}>
+    <header className={clsx("hero", styles["hero-banner"])}>
       <div className="container">
-        <img alt={siteConfig.title} className={styles.heroLogo} src="/img/logo.png" />
+        <img alt={siteConfig.title} className={styles["hero-logo"]} src="/img/logo.png" />
         <p className="hero__subtitle">A quiet guardian at the threshold</p>
-        <hr className={styles.heroDivider} />
-        <p className={styles.heroDescription}>{siteConfig.tagline}</p>
+        <hr className={styles["hero-divider"]} />
+        <p className={styles["hero-description"]}>{siteConfig.tagline}</p>
         <div className={styles.buttons}>
           <Link className="button button--secondary button--lg" to="/docs/intro">
             Explore

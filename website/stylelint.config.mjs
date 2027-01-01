@@ -5,14 +5,19 @@ export default defineConfig({
     {
       files: ["**/*.module.css"],
       rules: {
-        "selector-class-pattern": null,
-        "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["global"] }],
+        "selector-pseudo-class-no-unknown": [
+          true,
+          {
+            ignorePseudoClasses: ["global"],
+          },
+        ],
       },
     },
     {
-      files: ["src/css/**/*.css"],
+      files: ["**/*.css"],
       rules: {
-        "selector-class-pattern": null,
+        "selector-class-pattern":
+          "^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*|DocSearch-[A-Za-z-]+|hero__(?:title|subtitle)|footer--dark|text--center)$",
       },
     },
   ],

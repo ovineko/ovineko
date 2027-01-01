@@ -27,6 +27,8 @@ post-checkout:
   commands:
     install deps:
       priority: 1
+      env:
+        SHARP_IGNORE_GLOBAL_LIBVIPS: "1"
       run: pnpm i -y
     init datamitsu:
       priority: 2

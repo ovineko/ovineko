@@ -6,21 +6,93 @@
 
 const DATAMITSU_CONFIG_PACKAGE = "packages/datamitsu-config";
 
+function lintOverrideImport(context: config.ConfigContext, file: string): string {
+  return tools.Path.forImport(
+    tools.Path.rel(
+      tools.Path.join(context.rootPath, DATAMITSU_CONFIG_PACKAGE, file),
+      context.outputDir ?? context.cwdPath,
+    ),
+  );
+}
+
+const knipOverrides = {
+  workspaces: {
+    "spa-guard/spa-guard": {
+      entry: ["scripts/generate-fallback.ts"],
+    },
+    website: {
+      // withOvinekoDocs resolves these plugins from its own dependencies.
+      ignoreDependencies: [
+        "@docusaurus/plugin-ideal-image",
+        "docusaurus-plugin-copy-page-button",
+        "docusaurus-plugin-llms",
+      ],
+    },
+  },
+};
+
+const websiteStylelintOverrides = {
+  overrides: [
+    {
+      files: ["**/*.module.css"],
+      rules: {
+        "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["global"] }],
+      },
+    },
+    {
+      files: ["**/*.css"],
+      rules: {
+        "selector-class-pattern":
+          "^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*|DocSearch-[A-Za-z-]+|hero__(?:title|subtitle)|footer--dark|text--center)$",
+      },
+    },
+  ],
+};
+
 function getConfig(config: config.Config): config.Config {
   const baseManagedConfigs = config.managedConfigs ?? {};
 
   const managedConfigs: config.MapOfManagedConfigs = {
     ...baseManagedConfigs,
+    "cspell.config.mjs": {
+      ...baseManagedConfigs["cspell.config.mjs"],
+      expectChainHash: "xxh3:84e8fe2861e794390eb299da516f3d4b",
+      content: (context) =>
+        renderManagedShim(
+          context,
+          "cspell.config.mjs",
+          `(prev) => ({
+  ...prev,
+  dictionaries: [...(prev.dictionaries ?? []), "ovineko"],
+  dictionaryDefinitions: [
+    ...(prev.dictionaryDefinitions ?? []),
+    { name: "ovineko", path: "./cspell-words.txt" },
+  ],
+})`,
+        ),
+    },
+    "knip.config.js": {
+      ...baseManagedConfigs["knip.config.js"],
+      expectChainHash: "xxh3:3367bb8a2b161dfca86bb5eaf61bb486",
+      content: (context) =>
+        renderManagedShim(context, "knip.config.js", JSON.stringify(knipOverrides, null, 2)),
+    },
+    "stylelint.config.mjs": {
+      ...baseManagedConfigs["stylelint.config.mjs"],
+      expectChainHash: "xxh3:53b337cfc93f09c695902b1c3ef6921f",
+      content: (context) =>
+        tools.Path.rel(context.cwdPath, context.rootPath) === "website"
+          ? renderManagedShim(
+              context,
+              "stylelint.config.mjs",
+              JSON.stringify(websiteStylelintOverrides, null, 2),
+            )
+          : baseManagedConfigs["stylelint.config.mjs"]?.content?.(context),
+    },
     "oxlint.config.mts": {
       ...baseManagedConfigs["oxlint.config.mts"],
       content: (context) => {
-        const importPath = tools.Path.forImport(
-          tools.Path.join(
-            tools.Path.rel(context.rootPath, context.cwdPath),
-            DATAMITSU_CONFIG_PACKAGE,
-            "oxlint-override-config.mjs",
-          ),
-        );
+        const importPath = lintOverrideImport(context, "oxlint-override-config.mjs");
 
         return `import { defineConfig } from "${importPath}";
 import packageJSON from "./package.json" with { type: "json" };
@@ -111,13 +183,7 @@ export default defineConfig(packageJSON);
     "eslint.config.mjs": {
       ...baseManagedConfigs["eslint.config.mjs"],
       content: (context) => {
-        const importPath = tools.Path.forImport(
-          tools.Path.join(
-            tools.Path.rel(context.rootPath, context.cwdPath),
-            DATAMITSU_CONFIG_PACKAGE,
-            "eslint-override-config.mjs",
-          ),
-        );
+        const importPath = lintOverrideImport(context, "eslint-override-config.mjs");
 
         return `import { defineConfig } from "${importPath}";
 import packageJSON from "./package.json" with { type: "json" };
@@ -131,6 +197,17 @@ export default await defineConfig(
   };
 
   return { ...config, managedConfigs };
+}
+
+function renderManagedShim(
+  context: config.ConfigContext,
+  module: string,
+  override: string,
+): string {
+  const importPath = tools.Path.forImport(
+    tools.Path.join(context.datamitsuDirFromOutput ?? context.datamitsuDir, module),
+  );
+  return `import { defineConfig } from "${importPath}";\n\nexport default defineConfig(${override});\n`;
 }
 
 globalThis.getConfig = getConfig;
