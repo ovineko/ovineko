@@ -59,10 +59,6 @@ export interface RouteWithParams<Params, SearchParams = undefined> extends Route
     : () => UseSearchParamsRawResult<SearchParams>;
 }
 
-export type SearchParamsHook<SearchParams> = SearchParams extends undefined
-  ? undefined
-  : () => readonly [Readonly<SearchParams>, SetSearchParams<SearchParams>];
-
 export type SearchParamsInput = Record<string, string | string[]>;
 
 export type SetSearchParams<SearchParams> = (
@@ -85,3 +81,7 @@ export interface UseSearchParamsRawResult<SearchParams> {
   error: undefined | v.BaseIssue<unknown>[];
   setter: SetSearchParams<SearchParams>;
 }
+
+type SearchParamsHook<SearchParams> = SearchParams extends undefined
+  ? undefined
+  : () => readonly [Readonly<SearchParams>, SetSearchParams<SearchParams>];

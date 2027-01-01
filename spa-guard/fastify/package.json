@@ -46,14 +46,13 @@
   },
   "devDependencies": {
     "@ovineko/clean-pkg-json": "workspace:*",
-    "@ovineko/datamitsu-config": "workspace:*",
     "@ovineko/spa-guard": "workspace:*",
     "@ovineko/spa-guard-node": "workspace:*",
     "@shibanet0/datamitsu-config": "catalog:",
-    "@types/node": "24.10.12",
-    "@vitest/coverage-v8": "4.1.5",
-    "tsdown": "0.22.0",
-    "vitest": "4.1.5"
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "tsdown": "0.23.12",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@ovineko/spa-guard": "workspace:*",

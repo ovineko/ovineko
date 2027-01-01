@@ -136,14 +136,14 @@ Before publishing any package:
 
 Peer dependency example:
 
-  ```json
-  {
-    "peerDependencies": {
-      "react": "^19.0.0",
-      "react-router": "^7.0.0"
-    }
+```json
+{
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-router": "^7.0.0"
   }
-  ```
+}
+```
 
 - **Regular dependencies**: No range prefix (exact pinning, empty string in syncpack)
 

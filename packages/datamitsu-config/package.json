@@ -39,8 +39,7 @@
     }
   },
   "devDependencies": {
-    "@shibanet0/datamitsu-config": "catalog:",
-    "react": "19.2.6"
+    "@shibanet0/datamitsu-config": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"
