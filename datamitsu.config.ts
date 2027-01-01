@@ -196,7 +196,7 @@ export default await defineConfig(
     },
   };
 
-  return { ...config, managedConfigs };
+  return { ...config, ejectConfigs: [...(config.ejectConfigs ?? []), "gitleaks"], managedConfigs };
 }
 
 function renderManagedShim(
@@ -213,7 +213,7 @@ function renderManagedShim(
 globalThis.getConfig = getConfig;
 
 function getMinVersion(): string {
-  return "0.1.9";
+  return "0.8.0";
 }
 
 globalThis.getMinVersion = getMinVersion;

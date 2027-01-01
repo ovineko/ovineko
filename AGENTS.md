@@ -347,6 +347,10 @@ Update docs when you:
 
 ## Known Pitfalls
 
+### Gitleaks scans ignored build output
+
+Datamitsu runs Gitleaks in directory mode. Git ignore rules do not exclude generated website output from that scan. Keep website output paths in the project `.gitleaks.toml` allowlist, not in the managed defaults.
+
 ### Workspace protocol
 
 - **Workspace protocol**: Never use specific versions for internal packages, always `workspace:*`

@@ -1,0 +1,8 @@
+title = "Custom Gitleaks configuration"
+
+[extend]
+path = ".datamitsu/gitleaks-managed.toml"
+
+[[allowlists]]
+description = "Generated website output"
+paths = ["(?:^|/)website/(?:build|dist|dist\\.git)(?:/|$)"]
