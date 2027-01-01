@@ -351,9 +351,9 @@ export const getRetrySnapshot = (): RetrySnapshot => {
 };
 
 /**
- * Sets orchestrator state to fallback and renders the fallback UI.
- * For use in debug/simulation contexts only — bypasses retry scheduling
- * while keeping the orchestrator snapshot consistent with fallback mode.
+ * Sets orchestrator state to fallback and renders the fallback UI. For use in debug/simulation
+ * contexts only — bypasses retry scheduling while keeping the orchestrator snapshot consistent with
+ * fallback mode.
  */
 export const setFallbackStateForDebug = (): void => {
   const state = getState();

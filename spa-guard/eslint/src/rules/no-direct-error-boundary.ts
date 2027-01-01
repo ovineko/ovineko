@@ -3,7 +3,9 @@ import type { Rule } from "eslint";
 const BANNED_SOURCE = "react-error-boundary";
 const SPA_GUARD_SOURCE = "@ovineko/spa-guard-react/error-boundary";
 
-/** Named exports available from the spa-guard error-boundary module. */
+/**
+ * Named exports available from the spa-guard error-boundary module.
+ */
 const SUPPORTED_EXPORTS = new Set(["ErrorBoundary", "ErrorBoundaryProps", "FallbackProps"]);
 
 const rule: Rule.RuleModule = {

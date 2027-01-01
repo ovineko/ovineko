@@ -3,16 +3,13 @@ import { useEffect, useState } from "react";
 import { debugSyncErrorEventType } from "@ovineko/spa-guard/_internal";
 
 /**
- * Renders nothing normally. When a CustomEvent of type debugSyncErrorEventType
- * is dispatched on window, this component stores the error in state and throws
- * it during the next render, allowing a parent React Error Boundary to catch it.
+ * Renders nothing normally. When a CustomEvent of type debugSyncErrorEventType is dispatched on
+ * window, this component stores the error in state and throws it during the next render, allowing a
+ * parent React Error Boundary to catch it.
  *
  * Place this component inside your ErrorBoundary:
  *
- *   <ErrorBoundary fallback={<CrashPage />}>
- *     <DebugSyncErrorTrigger />
- *     <App />
- *   </ErrorBoundary>
+ * <ErrorBoundary fallback={<CrashPage />}> <DebugSyncErrorTrigger /> <App /> </ErrorBoundary>
  */
 export function DebugSyncErrorTrigger(): null {
   const [error, setError] = useState<Error | null>(null);

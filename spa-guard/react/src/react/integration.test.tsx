@@ -53,9 +53,8 @@ class ErrorBoundary extends Component<
 }
 
 /**
- * Helper to create a mock import function with a controllable sequence of results.
- * Each entry is either a value (resolves) or an Error (rejects).
- * Once exhausted, the last entry is repeated.
+ * Helper to create a mock import function with a controllable sequence of results. Each entry is
+ * either a value (resolves) or an Error (rejects). Once exhausted, the last entry is repeated.
  */
 const createMockImport = <T,>(sequence: Array<Error | T>): (() => Promise<T>) => {
   let callIndex = 0;

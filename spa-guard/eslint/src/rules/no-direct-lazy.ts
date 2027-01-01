@@ -4,9 +4,9 @@ const SPA_GUARD_SOURCE = "@ovineko/spa-guard-react";
 const SPA_GUARD_IMPORT = "lazyWithRetry";
 
 /**
- * Resolve the replacement name for references being renamed.
- * When `localName` is "lazy" and lazyWithRetry is already imported, use the
- * existing local name. Otherwise fall back to the canonical import name.
+ * Resolve the replacement name for references being renamed. When `localName` is "lazy" and
+ * lazyWithRetry is already imported, use the existing local name. Otherwise fall back to the
+ * canonical import name.
  */
 function getReplaceName(
   localName: string,
@@ -20,8 +20,8 @@ function getReplaceName(
 }
 
 /**
- * Return true when `replaceName` is shadowed at any reference site of
- * `varName`, meaning autofix would change runtime semantics.
+ * Return true when `replaceName` is shadowed at any reference site of `varName`, meaning autofix
+ * would change runtime semantics.
  */
 function isReplaceShadowed(
   sourceCode: Rule.RuleContext["sourceCode"],

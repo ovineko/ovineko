@@ -1,10 +1,15 @@
 {
-  "globalPassThroughEnv": [
-    "DATAMITSU_FARM"
-  ],
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
     "**/.env.*local"
+  ],
+  "globalEnv": [
+    "CI",
+    "PORT",
+    "TZ"
+  ],
+  "globalPassThroughEnv": [
+    "DATAMITSU_FARM"
   ],
   "tasks": {
     "build": {
@@ -18,14 +23,6 @@
         "!.next/cache/**"
       ]
     },
-    "website#build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": [
-        "build/**"
-      ]
-    },
     "build:lib": {
       "dependsOn": [
         "^build:lib"
@@ -37,19 +34,22 @@
       ]
     },
     "test": {
+      "cache": false,
       "dependsOn": [
         "^build:lib",
         "^build"
       ],
       "outputs": [
         "coverage/**"
+      ]
+    },
+    "website#build": {
+      "dependsOn": [
+        "^build"
       ],
-      "cache": false
+      "outputs": [
+        "build/**"
+      ]
     }
-  },
-  "globalEnv": [
-    "CI",
-    "PORT",
-    "TZ"
-  ]
+  }
 }

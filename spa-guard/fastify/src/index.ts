@@ -61,11 +61,14 @@ export interface BeaconHandlerResult {
 }
 
 export interface FastifySPAGuardOptions {
-  /** Enables the bounded invalid-body preview in the default warning. @default false */
+  /**
+   * Enables the bounded invalid-body preview in the default warning. @default false
+   */
   logUnknownBeaconBody?: boolean;
 
   /**
    * Custom handler for beacon data
+   *
    * @param beacon - Parsed beacon data
    * @param request - Fastify request object
    * @param reply - Fastify reply object
@@ -79,6 +82,7 @@ export interface FastifySPAGuardOptions {
 
   /**
    * Custom handler for invalid/unknown beacon data
+   *
    * @param body - Raw body data
    * @param request - Fastify request object
    * @param reply - Fastify reply object
@@ -92,7 +96,9 @@ export interface FastifySPAGuardOptions {
 
   /**
    * The route path for the beacon endpoint
-   * @example "/api/beacon"
+   *
+   * @example
+   *   "/api/beacon";
    */
   path: string;
 }
@@ -166,31 +172,30 @@ const handleBeaconRequest = async (params: {
 };
 
 /**
- * SPA Guard plugin for Fastify
- * Registers a POST endpoint to receive beacon data from the client
+ * SPA Guard plugin for Fastify Registers a POST endpoint to receive beacon data from the client
  *
  * @example
- * ```ts
- * import { fastifySPAGuard } from '@ovineko/spa-guard/fastify';
+ *   ```ts
+ *   import { fastifySPAGuard } from "@ovineko/spa-guard/fastify";
  *
- * app.register(fastifySPAGuard, {
- *   path: '/api/beacon',
- *   onBeacon: async (beacon, request, reply) => {
- *     // Handle beacon data (e.g., log to Sentry)
- *     const error = new Error(beacon.errorMessage || 'Unknown error');
- *     Sentry.captureException(error, {
- *       extra: {
- *         eventName: beacon.eventName,
- *         eventMessage: beacon.eventMessage,
- *         serialized: beacon.serialized,
- *       },
- *     });
+ *   app.register(fastifySPAGuard, {
+ *     path: "/api/beacon",
+ *     onBeacon: async (beacon, request, reply) => {
+ *       // Handle beacon data (e.g., log to Sentry)
+ *       const error = new Error(beacon.errorMessage || "Unknown error");
+ *       Sentry.captureException(error, {
+ *         extra: {
+ *           eventName: beacon.eventName,
+ *           eventMessage: beacon.eventMessage,
+ *           serialized: beacon.serialized,
+ *         },
+ *       });
  *
- *     // Skip default logging if you want to handle it yourself
- *     return { skipDefaultLog: true };
- *   },
- * });
- * ```
+ *       // Skip default logging if you want to handle it yourself
+ *       return { skipDefaultLog: true };
+ *     },
+ *   });
+ *   ```;
  */
 const fastifySPAGuardPlugin: FastifyPluginAsync<FastifySPAGuardOptions> = async (
   fastify,
@@ -227,7 +232,9 @@ export const fastifySPAGuard = fp(fastifySPAGuardPlugin, {
 });
 
 export interface SpaGuardHandlerOptions {
-  /** @internal Promise used to deduplicate concurrent lazy cache creation */
+  /**
+   * @internal Promise used to deduplicate concurrent lazy cache creation
+   */
   _cachePromise?: Promise<HtmlCache>;
   cache?: HtmlCache;
   getHtml?: (() => CreateHtmlCacheOptions) | (() => Promise<CreateHtmlCacheOptions>);

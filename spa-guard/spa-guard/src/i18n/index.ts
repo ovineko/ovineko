@@ -14,8 +14,8 @@ export interface SpaGuardTranslations {
  * Match a language code or Accept-Language header against available translations.
  *
  * - If `input` is undefined, returns `"en"`.
- * - If `input` contains `,` or `;q=`, it's parsed as an Accept-Language header
- *   with quality values sorted descending.
+ * - If `input` contains `,` or `;q=`, it's parsed as an Accept-Language header with quality values
+ *   sorted descending.
  * - Otherwise it's treated as a direct language code.
  *
  * Resolution: exact match → prefix match → `"en"` (or first available if `"en"` not in list).

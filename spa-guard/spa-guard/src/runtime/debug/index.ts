@@ -51,8 +51,8 @@ const MAX_EVENT_HISTORY = 100;
 let activeInstance: (() => void) | null = null;
 
 /**
- * Creates a debug panel for spa-guard that displays state, events,
- * and provides error simulation buttons.
+ * Creates a debug panel for spa-guard that displays state, events, and provides error simulation
+ * buttons.
  *
  * Returns a cleanup function that removes the panel and unsubscribes all listeners.
  */

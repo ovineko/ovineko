@@ -6,7 +6,9 @@ import { sendBeacon } from "./sendBeacon";
 import { serializeError } from "./serializeError";
 import { shouldForceRetry, shouldIgnoreMessages } from "./shouldIgnore";
 
-/** Minimal subset of React.ErrorInfo used for beacon serialization. */
+/**
+ * Minimal subset of React.ErrorInfo used for beacon serialization.
+ */
 export interface ErrorInfoLike {
   componentStack?: null | string;
   digest?: string;

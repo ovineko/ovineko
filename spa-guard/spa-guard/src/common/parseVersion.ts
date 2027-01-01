@@ -1,8 +1,8 @@
 /**
  * Extract the SPA Guard version string from an HTML document.
  *
- * Tries the new `__SPA_GUARD_VERSION__` format first, then falls back
- * to the legacy `__SPA_GUARD_OPTIONS__` object with a `version` key.
+ * Tries the new `__SPA_GUARD_VERSION__` format first, then falls back to the legacy
+ * `__SPA_GUARD_OPTIONS__` object with a `version` key.
  *
  * Returns `null` when neither marker is found.
  */

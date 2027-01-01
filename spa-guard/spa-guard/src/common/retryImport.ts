@@ -27,26 +27,27 @@ const wait = (ms: number, signal?: AbortSignal): Promise<void> =>
  */
 export interface RetryImportOptions {
   /**
-   * If true and all retries fail with a chunk error, triggers a page reload via the orchestrator before rethrowing.
+   * If true and all retries fail with a chunk error, triggers a page reload via the orchestrator
+   * before rethrowing.
+   *
    * @default true (when used via lazyWithRetry)
    */
   callReloadOnFailure?: boolean;
   /**
-   * Optional callback invoked before each retry attempt.
-   * Useful for logging or analytics.
+   * Optional callback invoked before each retry attempt. Useful for logging or analytics.
+   *
+   * @example
+   *   onRetry: (attempt, delay) => console.log(`Retry ${attempt} after ${delay}ms`);
    *
    * @param attempt - The 1-based attempt number (1 = first retry)
    * @param delay - The delay in milliseconds before this retry attempt
-   *
-   * @example
-   * onRetry: (attempt, delay) => console.log(`Retry ${attempt} after ${delay}ms`)
    */
   onRetry?: (attempt: number, delay: number) => void;
   /**
-   * AbortSignal to cancel pending retries and clear timers.
-   * When aborted, any in-progress wait is cancelled immediately (preventing memory leaks),
-   * and the retryImport promise rejects with an AbortError.
-   * Useful when the caller no longer needs the import result (e.g. component unmounted).
+   * AbortSignal to cancel pending retries and clear timers. When aborted, any in-progress wait is
+   * cancelled immediately (preventing memory leaks), and the retryImport promise rejects with an
+   * AbortError. Useful when the caller no longer needs the import result (e.g. component
+   * unmounted).
    */
   signal?: AbortSignal;
 }
@@ -54,16 +55,16 @@ export interface RetryImportOptions {
 /**
  * Retries an import function with configurable delays between attempts.
  *
+ * @example
+ *   retryImport(() => import("./MyModule"), [1000, 2000]);
+ *   retryImport(() => import("./MyModule"), [500, 1500], {
+ *     onRetry: (attempt, delayMs) => console.log(`Retry ${attempt} after ${delayMs}ms`),
+ *   });
+ *
  * @param importFn - The function that performs the dynamic import
  * @param delays - Array of delays in milliseconds. Each entry represents one retry attempt.
  * @param options - Optional configuration for retry behaviour
  * @returns Promise that resolves with the import result or rejects after all attempts are exhausted
- *
- * @example
- * retryImport(() => import('./MyModule'), [1000, 2000])
- * retryImport(() => import('./MyModule'), [500, 1500], {
- *   onRetry: (attempt, delayMs) => console.log(`Retry ${attempt} after ${delayMs}ms`),
- * })
  */
 export const retryImport = async <T>(
   importFn: () => Promise<T>,

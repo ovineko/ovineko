@@ -9,13 +9,11 @@ export interface SpaGuardState {
   isFallbackShown: boolean;
   isWaiting: boolean;
   /**
-   * ID of the previous retry cycle before reset.
-   * Undefined if no reset has occurred yet.
+   * ID of the previous retry cycle before reset. Undefined if no reset has occurred yet.
    */
   lastResetRetryId?: string;
   /**
-   * Timestamp of the last retry cycle reset.
-   * Undefined if no reset has occurred yet.
+   * Timestamp of the last retry cycle reset. Undefined if no reset has occurred yet.
    */
   lastRetryResetTime?: number;
 }
