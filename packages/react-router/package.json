@@ -50,24 +50,25 @@
   },
   "devDependencies": {
     "@ovineko/clean-pkg-json": "workspace:*",
-    "@ovineko/datamitsu-config": "workspace:*",
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-27",
-    "@testing-library/dom": "10.4.1",
-    "@testing-library/jest-dom": "6.9.1",
-    "@testing-library/react": "16.3.2",
-    "@testing-library/user-event": "14.6.1",
-    "@types/react": "19.2.14",
-    "@vitejs/plugin-react": "5.2.0",
-    "@vitest/coverage-v8": "4.1.5",
-    "@vitest/ui": "4.1.5",
-    "happy-dom": "20.9.0",
-    "tsdown": "0.22.0",
-    "vitest": "4.1.5"
+    "@shibanet0/datamitsu-config": "catalog:",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.4",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
+    "happy-dom": "21.0.4",
+    "tsdown": "0.23.12",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-router": "^7",
     "valibot": "^1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "publishConfig": {
     "access": "public"

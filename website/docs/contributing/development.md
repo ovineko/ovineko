@@ -48,14 +48,14 @@ Console output (`console.log`, `console.warn`, `console.error`) is suppressed du
 ### Linting
 
 ```bash
-# Lint all packages
-pnpm lint
+# Auto-fix issues, then run all checks
+pnpm dm check
 
-# Auto-fix issues
-pnpm fix
+# Collect all diagnostics without stopping at the first failed tool
+pnpm dm check --fail-fast=false --output agent
 ```
 
-The project uses **datamitsu** as a unified linting orchestrator that runs oxlint, ESLint, Prettier, knip, commitlint, syncpack, and gitleaks.
+The project uses **datamitsu** to manage linting, formatting, spelling, dependency consistency, and TypeScript checks. Run the tools through `pnpm dm check` rather than invoking individual linters or formatters.
 
 ## Monorepo Structure
 
@@ -65,7 +65,9 @@ The repository uses **pnpm workspaces** and **Turborepo** for build orchestratio
 - `packages/` - Utility packages (react-router, clean-pkg-json, datamitsu-config, fastify-base)
 - `website/` - This documentation site (Docusaurus)
 
-Each package is self-contained with its own `package.json`, `tsconfig.json`, `vitest.config.ts`, and `tsup.config.ts`.
+Each package has its own `package.json` and `tsconfig.json`. Packages that use Vitest or tsdown also have the corresponding tool configuration.
+
+Fastify's example uses Bun through Datamitsu. Run `pnpm --filter @ovineko/fastify dev` to start it in watch mode. Run `pnpm --filter @ovineko/fastify generate:swagger` to refresh `packages/fastify/example/swagger.json` without starting the server.
 
 ## Git Hooks
 
@@ -78,7 +80,7 @@ Each package is self-contained with its own `package.json`, `tsconfig.json`, `vi
 ## Publishing a Package
 
 1. Update version in `package.json` following [semver](https://semver.org/)
-2. Run tests and linter: `pnpm test && pnpm lint`
+2. Run tests and checks: `pnpm test && pnpm dm check`
 3. Build: `pnpm build`
 4. Publish: `pnpm publish --access public`
 

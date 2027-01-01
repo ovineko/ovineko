@@ -17,11 +17,17 @@ const brotliAsync = promisify(brotliCompress);
 const zstdAsync = promisify(zstdCompress);
 
 export interface CreateHtmlCacheOptions {
-  /** The HTML string to cache */
+  /**
+   * The HTML string to cache
+   */
   html: string;
-  /** Languages to pre-generate (defaults to all keys from built-in + custom translations) */
+  /**
+   * Languages to pre-generate (defaults to all keys from built-in + custom translations)
+   */
   languages?: string[];
-  /** Custom translations (deep-merged per-language with built-ins) */
+  /**
+   * Custom translations (deep-merged per-language with built-ins)
+   */
   translations?: Record<string, Partial<SpaGuardTranslations>>;
 }
 
@@ -47,13 +53,21 @@ export type HTMLCacheStoreInput<K extends string> =
 export type HTMLCacheStoreMap<K extends string> = Record<K, (() => Promise<string>) | string>;
 
 export interface PatchHtmlI18nOptions {
-  /** Raw Accept-Language header value */
+  /**
+   * Raw Accept-Language header value
+   */
   acceptLanguage?: string;
-  /** The HTML string to patch */
+  /**
+   * The HTML string to patch
+   */
   html: string;
-  /** Explicit language override (takes priority over acceptLanguage) */
+  /**
+   * Explicit language override (takes priority over acceptLanguage)
+   */
   lang?: string;
-  /** Custom translations (deep-merged per-language with built-ins) */
+  /**
+   * Custom translations (deep-merged per-language with built-ins)
+   */
   translations?: Record<string, Partial<SpaGuardTranslations>>;
 }
 
@@ -69,13 +83,12 @@ interface CacheEntry {
 /**
  * Create a pre-computed HTML cache with compressed variants for all languages.
  *
- * At startup, generates all language variants via patchHtmlI18n and
- * pre-compresses each with gzip, brotli, and zstd. ETag is derived from
- * `__SPA_GUARD_VERSION__` in the HTML (falls back to sha256 prefix).
+ * At startup, generates all language variants via patchHtmlI18n and pre-compresses each with gzip,
+ * brotli, and zstd. ETag is derived from `__SPA_GUARD_VERSION__` in the HTML (falls back to sha256
+ * prefix).
  *
- * The returned cache's `get()` method resolves language via `matchLang`
- * and negotiates encoding via Accept-Encoding, returning a ready-to-use
- * response with body and headers.
+ * The returned cache's `get()` method resolves language via `matchLang` and negotiates encoding via
+ * Accept-Encoding, returning a ready-to-use response with body and headers.
  */
 export async function createHtmlCache(options: CreateHtmlCacheOptions): Promise<HtmlCache> {
   const { html, translations: customTranslations } = options;
@@ -170,11 +183,10 @@ export async function createHtmlCache(options: CreateHtmlCacheOptions): Promise<
 /**
  * Create a store managing multiple named HtmlCache instances.
  *
- * Accepts either a static map of HTML strings (or async getters) keyed by name,
- * or an async factory that returns such a map. Call `load()` once at startup to
- * build all caches sequentially (each key calls `createHtmlCache`, which
- * parallelizes language variants internally). After loading, retrieve individual
- * caches via `getCache(key)`.
+ * Accepts either a static map of HTML strings (or async getters) keyed by name, or an async factory
+ * that returns such a map. Call `load()` once at startup to build all caches sequentially (each key
+ * calls `createHtmlCache`, which parallelizes language variants internally). After loading,
+ * retrieve individual caches via `getCache(key)`.
  */
 export const createHTMLCacheStore = <K extends string>(
   input: HTMLCacheStoreInput<K>,
@@ -232,7 +244,7 @@ export const createHTMLCacheStore = <K extends string>(
     const cache = cacheMap.get(key);
     if (!cache) {
       const availableKeys = [...cacheMap.keys()].join(", ");
-      throw new Error(`Cache not found for key: ${String(key)}. Available keys: ${availableKeys}`);
+      throw new Error(`Cache not found for key: ${key}. Available keys: ${availableKeys}`);
     }
     return cache;
   };
@@ -245,9 +257,8 @@ export const createHTMLCacheStore = <K extends string>(
 /**
  * Server-side HTML patching for i18n.
  *
- * Resolves language from `lang` (explicit) or `acceptLanguage` (header),
- * merges translations, and injects a `<meta name="spa-guard-i18n">` tag
- * into `<head>`. Also updates `<html lang="...">`.
+ * Resolves language from `lang` (explicit) or `acceptLanguage` (header), merges translations, and
+ * injects a `<meta name="spa-guard-i18n">` tag into `<head>`. Also updates `<html lang="...">`.
  *
  * English without custom translations is a no-op (returns unchanged HTML).
  */
@@ -314,9 +325,8 @@ export function patchHtmlI18n(options: PatchHtmlI18nOptions): string {
 }
 
 /**
- * RFC 7232 weak comparison for If-None-Match.
- * Supports wildcard (*), comma-separated entity-tags, and W/ weak prefix.
- * Weak comparison: two entity-tags are equivalent if their opaque-tags match,
+ * RFC 7232 weak comparison for If-None-Match. Supports wildcard (*), comma-separated entity-tags,
+ * and W/ weak prefix. Weak comparison: two entity-tags are equivalent if their opaque-tags match,
  * regardless of either or both being tagged as "weak".
  */
 function etagWeakMatch(ifNoneMatch: string, etag: string): boolean {

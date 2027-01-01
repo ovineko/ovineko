@@ -12,20 +12,32 @@ import fsPromise from "node:fs/promises";
 import path from "node:path";
 
 export interface BuildExternalScriptOptions extends BuildScriptOptions {
-  /** Directory to write the script file to */
+  /**
+   * Directory to write the script file to
+   */
   outDir: string;
-  /** Public path prefix for the generated URL (default: '/') */
+  /**
+   * Public path prefix for the generated URL (default: '/')
+   */
   publicPath?: string;
 }
 
 export interface BuildExternalScriptResult {
-  /** The written file name (e.g., 'spa-guard.abc12345.js') */
+  /**
+   * The written file name (e.g., 'spa-guard.abc12345.js')
+   */
   fileName: string;
-  /** Ready-to-inject HTML strings, one per tag */
+  /**
+   * Ready-to-inject HTML strings, one per tag
+   */
   html: string[];
-  /** The public URL for the script */
+  /**
+   * The public URL for the script
+   */
   publicUrl: string;
-  /** Structured tag descriptors */
+  /**
+   * Structured tag descriptors
+   */
   tags: HtmlTagDescriptor[];
 }
 
@@ -34,13 +46,21 @@ export interface BuildScriptOptions extends Options {
 }
 
 export interface BuildScriptResult {
-  /** SHA-256 hex digest (first 16 chars) of the script content */
+  /**
+   * SHA-256 hex digest (first 16 chars) of the script content
+   */
   hash: string;
-  /** Ready-to-inject HTML strings, one per tag */
+  /**
+   * Ready-to-inject HTML strings, one per tag
+   */
   html: string[];
-  /** The full inline script string */
+  /**
+   * The full inline script string
+   */
   scriptContent: string;
-  /** Structured tag descriptors for HTML injection */
+  /**
+   * Structured tag descriptors for HTML injection
+   */
   tags: HtmlTagDescriptor[];
 }
 
@@ -64,7 +84,9 @@ const minifyHtml = async (html: string): Promise<string> => {
   });
 };
 
-/** Resolve and normalise options, generating a version if absent. */
+/**
+ * Resolve and normalise options, generating a version if absent.
+ */
 const resolveFinalOptions = (options: BuildScriptOptions): BuildScriptOptions => {
   const finalOptions: BuildScriptOptions = {
     ...options,
@@ -84,7 +106,9 @@ const resolveFinalOptions = (options: BuildScriptOptions): BuildScriptOptions =>
   return finalOptions;
 };
 
-/** Build the raw inline script string from resolved options. */
+/**
+ * Build the raw inline script string from resolved options.
+ */
 const buildRawScript = async (finalOptions: BuildScriptOptions): Promise<string> => {
   const buildDir = finalOptions.trace ? "dist-inline-trace" : "dist-inline";
 
@@ -164,9 +188,9 @@ const buildSpinnerTags = (
 /**
  * Build the spa-guard script as an external file with a content-hashed filename.
  *
- * Calls buildSpaGuardScript internally, writes the script to outDir with a content-hashed
- * filename (e.g., spa-guard.abc12345.js), and returns the public URL and tag descriptors
- * for a <script src="..."> tag.
+ * Calls buildSpaGuardScript internally, writes the script to outDir with a content-hashed filename
+ * (e.g., spa-guard.abc12345.js), and returns the public URL and tag descriptors for a <script
+ * src="..."> tag.
  */
 export async function buildExternalScript(
   options: BuildExternalScriptOptions,
@@ -201,8 +225,8 @@ export async function buildExternalScript(
  * Build the spa-guard inline script with processed options and content hash.
  *
  * Reads the pre-built inline script from dist-inline/ (or dist-inline-trace/ if trace: true),
- * processes options (minifies fallback HTML, escapes JSON), generates a SHA-256 content hash,
- * and returns the script content, hash, HTML strings, and structured tag descriptors.
+ * processes options (minifies fallback HTML, escapes JSON), generates a SHA-256 content hash, and
+ * returns the script content, hash, HTML strings, and structured tag descriptors.
  *
  * Version defaults to crypto.randomUUID() if not provided.
  */

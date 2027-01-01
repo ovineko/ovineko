@@ -1,6 +1,6 @@
 {
   "name": "@ovineko/spa-guard",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Chunk load error handling for SPAs — core runtime, error handling, schema, i18n",
   "keywords": [
     "spa",
@@ -64,7 +64,7 @@
   "scripts": {
     "build": "tsdown",
     "build:lib": "pnpm generate:fallback",
-    "generate:fallback": "tsx scripts/generate-fallback.ts",
+    "generate:fallback": "pnpm dm runtime run bun -- scripts/generate-fallback.ts",
     "prepack": "clean-pkg-json clean",
     "postpack": "clean-pkg-json restore",
     "prepublishOnly": "pnpm build",
@@ -77,15 +77,17 @@
   },
   "devDependencies": {
     "@ovineko/clean-pkg-json": "workspace:*",
-    "@ovineko/datamitsu-config": "workspace:*",
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-27",
+    "@shibanet0/datamitsu-config": "catalog:",
     "@types/html-minifier-terser": "7.0.2",
-    "@vitest/coverage-v8": "4.1.5",
-    "@vitest/ui": "4.1.5",
-    "happy-dom": "20.9.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
+    "happy-dom": "21.0.4",
     "html-minifier-terser": "7.2.0",
-    "tsdown": "0.22.0",
-    "vitest": "4.1.5"
+    "tsdown": "0.23.12",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "publishConfig": {
     "access": "public"

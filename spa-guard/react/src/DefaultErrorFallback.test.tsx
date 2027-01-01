@@ -73,7 +73,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -112,7 +112,7 @@ describe("DefaultErrorFallback", () => {
       render(
         <DefaultErrorFallback
           error={new Error("chunk error")}
-          isChunkError={true}
+          isChunkError
           isRetrying={false}
           spaGuardState={defaultState}
         />,
@@ -145,6 +145,20 @@ describe("DefaultErrorFallback", () => {
       );
 
       expect(screen.getByText("plain string error")).toBeInTheDocument();
+    });
+
+    it("does not expose the force-retry marker", () => {
+      render(
+        <DefaultErrorFallback
+          error={new Error("__SPA_GUARD_FORCE_RETRY__retry now")}
+          isChunkError={false}
+          isRetrying={false}
+          spaGuardState={defaultState}
+        />,
+      );
+
+      expect(screen.getByText("retry now")).toBeInTheDocument();
+      expect(document.body.textContent).not.toContain("__SPA_GUARD_FORCE_RETRY__");
     });
 
     it("escapes HTML in error messages", () => {
@@ -227,7 +241,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -240,7 +254,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt2}
         />,
       );
@@ -254,7 +268,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -270,7 +284,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -336,7 +350,7 @@ describe("DefaultErrorFallback", () => {
       const { container } = render(
         <DefaultErrorFallback
           error={new Error("test")}
-          isChunkError={true}
+          isChunkError
           isRetrying={false}
           spaGuardState={defaultState}
         />,
@@ -396,7 +410,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -410,7 +424,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt5}
         />,
       );
@@ -459,7 +473,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt2}
         />,
       );
@@ -495,7 +509,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -516,14 +530,14 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
 
       const spinnerEl = container.querySelector("[data-spa-guard-spinner]");
       expect(spinnerEl).toBeInTheDocument();
-      expect(spinnerEl?.innerHTML).toContain("Custom Spinner");
+      expect(spinnerEl?.getHTML()).toContain("Custom Spinner");
     });
 
     it("keeps default spinner when no custom content in options", () => {
@@ -533,7 +547,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );
@@ -553,7 +567,7 @@ describe("DefaultErrorFallback", () => {
         <DefaultErrorFallback
           error={new Error("test")}
           isChunkError={false}
-          isRetrying={true}
+          isRetrying
           spaGuardState={retryingStateAttempt1}
         />,
       );

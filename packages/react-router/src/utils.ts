@@ -105,8 +105,8 @@ export const parseURLParamsRaw = (pattern: string, url: string): Record<string, 
 };
 
 /**
- * Filters an object to only include keys that exist in the valibot object schema.
- * Ignores extra search parameters not defined in the schema.
+ * Filters an object to only include keys that exist in the valibot object schema. Ignores extra
+ * search parameters not defined in the schema.
  */
 export const filterBySchemaKeys = <T extends v.ObjectSchema<any, any>>(
   obj: Record<string, unknown>,
@@ -125,9 +125,8 @@ export const filterBySchemaKeys = <T extends v.ObjectSchema<any, any>>(
 };
 
 /**
- * Removes invalid optional parameters from an object.
- * Optional parameters with invalid values are ignored (treated as undefined).
- * Required parameters are kept as-is for subsequent validation.
+ * Removes invalid optional parameters from an object. Optional parameters with invalid values are
+ * ignored (treated as undefined). Required parameters are kept as-is for subsequent validation.
  */
 export const cleanOptionalParams = <T extends v.ObjectSchema<any, any>>(
   obj: Record<string, unknown>,
@@ -163,25 +162,25 @@ type OptionalEntries<T extends v.ObjectEntries> = {
 };
 
 /**
- * Wraps all fields in a Valibot object schema with v.optional().
- * Useful for search params where all fields should be optional by default.
+ * Wraps all fields in a Valibot object schema with v.optional(). Useful for search params where all
+ * fields should be optional by default.
  *
  * @example
- * ```typescript
- * // Instead of:
- * searchParams: v.object({
- *   filter: v.optional(v.string()),
- *   sort: v.optional(v.string()),
- *   page: v.optional(v.number())
- * })
+ *   ```typescript
+ *   // Instead of:
+ *   searchParams: v.object({
+ *     filter: v.optional(v.string()),
+ *     sort: v.optional(v.string()),
+ *     page: v.optional(v.number()),
+ *   });
  *
- * // You can write:
- * searchParams: optionalSearchParams({
- *   filter: v.string(),
- *   sort: v.string(),
- *   page: v.number()
- * })
- * ```
+ *   // You can write:
+ *   searchParams: optionalSearchParams({
+ *     filter: v.string(),
+ *     sort: v.string(),
+ *     page: v.number(),
+ *   });
+ *   ```;
  */
 export const optionalSearchParams = <const TEntries extends v.ObjectEntries>(
   entries: TEntries,

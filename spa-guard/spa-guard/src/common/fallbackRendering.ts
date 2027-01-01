@@ -6,9 +6,8 @@ import { getRetryStateFromUrl } from "./retryState";
 /**
  * Renders the loading UI into the DOM during a retry delay before reload.
  *
- * Fail-safe: if loading content is not configured or the target element is not
- * found, returns silently with no log, no event, and no side effects.
- * All DOM access is wrapped in try/catch.
+ * Fail-safe: if loading content is not configured or the target element is not found, returns
+ * silently with no log, no event, and no side effects. All DOM access is wrapped in try/catch.
  */
 export const showLoadingUI = (attempt: number): void => {
   const options = getOptions();
@@ -34,7 +33,7 @@ export const showLoadingUI = (attempt: number): void => {
       applyI18n(container, t);
     }
 
-    targetElement.innerHTML = container.innerHTML;
+    targetElement.innerHTML = container.getHTML();
 
     const retrySection = targetElement.querySelector('[data-spa-guard-section="retrying"]');
     if (retrySection) {
@@ -65,14 +64,13 @@ export const showLoadingUI = (attempt: number): void => {
 /**
  * Renders the fallback UI into the DOM.
  *
- * This is a pure rendering helper. It has no lifecycle side effects:
- * it does not set fallback mode, does not check whether fallback mode is
- * already active, and does not modify orchestrator state. The caller is
- * responsible for ensuring the lifecycle transition has already occurred
- * before invoking this function.
+ * This is a pure rendering helper. It has no lifecycle side effects: it does not set fallback mode,
+ * does not check whether fallback mode is already active, and does not modify orchestrator state.
+ * The caller is responsible for ensuring the lifecycle transition has already occurred before
+ * invoking this function.
  *
- * Fails safely: if fallback HTML is not configured or the target element
- * is not found, logs a warning and returns without side effects or errors.
+ * Fails safely: if fallback HTML is not configured or the target element is not found, logs a
+ * warning and returns without side effects or errors.
  */
 export const showFallbackUI = (override?: { retryId?: string }): void => {
   const options = getOptions();
@@ -101,7 +99,7 @@ export const showFallbackUI = (override?: { retryId?: string }): void => {
       applyI18n(container, t);
     }
 
-    targetElement.innerHTML = container.innerHTML;
+    targetElement.innerHTML = container.getHTML();
 
     const reloadBtn = targetElement.querySelector('[data-spa-guard-action="reload"]');
     if (reloadBtn) {

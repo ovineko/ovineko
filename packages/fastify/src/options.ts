@@ -18,7 +18,7 @@ export interface ServerOptions {
   };
 }
 
-export interface ServerOptionsListen {
+interface ServerOptionsListen {
   disableEchoHandler?: boolean;
   grace?: Omit<CloseWithGraceOptions, "logger">;
   host?: string;
@@ -31,17 +31,23 @@ export interface ServerOptionsListen {
   printRoutes?: boolean;
 }
 
-export interface ServerOptionsLogger {
-  /** @default info */
+interface ServerOptionsLogger {
+  /**
+   * @default info
+   */
   level?: LogLevel;
-  /** @default json */
+  /**
+   * @default json
+   */
   mode?: "human" | "json";
 }
 
-export interface ServerOptionsSwagger {
+interface ServerOptionsSwagger {
   enabled?: boolean;
   openapi?: Partial<OpenAPIV3_1.Document>;
-  /** @def */
+  /**
+   * @def
+   */
   prefix?: string;
   ui?: FastifySwaggerUiOptions;
 }

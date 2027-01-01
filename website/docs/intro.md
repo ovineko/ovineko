@@ -62,7 +62,7 @@ Only pnpm is allowed as the package manager (enforced via `only-allow`).
 
 ### Build and Development
 
-- **tsup** - Fast TypeScript bundler (uses esbuild)
+- **tsdown** - TypeScript bundler (uses Rolldown)
 - **vitest** - Fast unit test framework (Vite-powered)
 - **turbo** - Monorepo build orchestration
 - **pnpm** - Fast, disk space efficient package manager

@@ -1,6 +1,6 @@
 {
   "name": "@ovineko/spa-guard-node",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Server-side HTML cache with ETag/304, pre-compression, and i18n for spa-guard",
   "keywords": [
     "spa",
@@ -54,24 +54,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fastify/accept-negotiator": "2.0.1",
+    "@fastify/accept-negotiator": "2.1.4",
     "html-minifier-terser": "7.2.0"
   },
   "devDependencies": {
     "@ovineko/clean-pkg-json": "workspace:*",
-    "@ovineko/datamitsu-config": "workspace:*",
     "@ovineko/spa-guard": "workspace:*",
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-27",
+    "@shibanet0/datamitsu-config": "catalog:",
     "@types/html-minifier-terser": "7.0.2",
-    "@types/node": "24.10.12",
-    "@vitest/coverage-v8": "4.1.5",
-    "terser": "5.47.1",
-    "tsdown": "0.22.0",
-    "vitest": "4.1.5"
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "terser": "5.51.4",
+    "tsdown": "0.23.12",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@ovineko/spa-guard": "workspace:*",
     "parse5": "^8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "publishConfig": {
     "access": "public"

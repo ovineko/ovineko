@@ -27,24 +27,26 @@
     ]
   },
   "dependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/faster": "3.10.1",
-    "@docusaurus/preset-classic": "3.10.1",
-    "@docusaurus/theme-mermaid": "3.10.1",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
     "@mdx-js/react": "3.1.1",
     "clsx": "2.1.1",
     "prism-react-renderer": "2.4.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.10.1",
-    "@docusaurus/tsconfig": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@ovineko/datamitsu-config": "workspace:*",
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/plugin-content-docs": "3.10.2",
+    "@docusaurus/types": "3.10.2",
     "@ovineko/docusaurus-config": "workspace:*",
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-27",
-    "@types/node": "24.10.12",
-    "@types/react": "19.2.14"
+    "@shibanet0/datamitsu-config": "catalog:",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

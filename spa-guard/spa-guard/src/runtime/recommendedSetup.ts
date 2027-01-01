@@ -12,14 +12,15 @@ export interface RecommendedSetupOptions {
   /**
    * Healthy boot handling strategy.
    *
-   * - `"auto"` (default): if retry URL params are present, mark healthy boot
-   *   after a grace period and only when orchestrator is still idle.
+   * - `"auto"` (default): if retry URL params are present, mark healthy boot after a grace period and
+   *   only when orchestrator is still idle.
    * - `"manual"`: never auto-mark; call `markRetryHealthyBoot()` yourself.
    * - `"off"` / `false`: disable healthy boot handling.
    */
   healthyBoot?: RecommendedSetupHealthyBoot;
   /**
    * Whether to start version checking.
+   *
    * @default true
    */
   versionCheck?: boolean;
@@ -28,12 +29,14 @@ export interface RecommendedSetupOptions {
 interface HealthyBootAutoConfig {
   /**
    * Delay before auto-marking healthy boot when retry params are present in URL.
+   *
    * @default dynamic:
    * max(5000, max(reloadDelays)+1000, sum(lazyRetry.retryDelays)+1000)
    */
   graceMs?: number;
   /**
    * Explicit mode for object config.
+   *
    * @default "auto"
    */
   mode?: "auto";
@@ -150,8 +153,8 @@ const scheduleAutoHealthyBoot = (graceMs: number): null | ReturnType<typeof setT
 };
 
 /**
- * Enable recommended runtime features with sensible defaults.
- * Returns a cleanup function that tears down all started features.
+ * Enable recommended runtime features with sensible defaults. Returns a cleanup function that tears
+ * down all started features.
  */
 export const recommendedSetup = (overrides?: RecommendedSetupOptions): (() => void) => {
   const state = getState();

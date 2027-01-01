@@ -3,11 +3,17 @@ import type { LinkProps as LinkPropsLib, NavigateOptions } from "react-router";
 import type * as v from "valibot";
 
 export interface GuardResult {
-  /** Whether the user is allowed to access this route */
+  /**
+   * Whether the user is allowed to access this route
+   */
   allowed: boolean;
-  /** Whether the guard data is still loading */
+  /**
+   * Whether the guard data is still loading
+   */
   isLoading: boolean;
-  /** Where to redirect when !allowed && !isLoading */
+  /**
+   * Where to redirect when !allowed && !isLoading
+   */
   redirectTo: string;
 }
 
@@ -53,10 +59,6 @@ export interface RouteWithParams<Params, SearchParams = undefined> extends Route
     : () => UseSearchParamsRawResult<SearchParams>;
 }
 
-export type SearchParamsHook<SearchParams> = SearchParams extends undefined
-  ? undefined
-  : () => readonly [Readonly<SearchParams>, SetSearchParams<SearchParams>];
-
 export type SearchParamsInput = Record<string, string | string[]>;
 
 export type SetSearchParams<SearchParams> = (
@@ -79,3 +81,7 @@ export interface UseSearchParamsRawResult<SearchParams> {
   error: undefined | v.BaseIssue<unknown>[];
   setter: SetSearchParams<SearchParams>;
 }
+
+type SearchParamsHook<SearchParams> = SearchParams extends undefined
+  ? undefined
+  : () => readonly [Readonly<SearchParams>, SetSearchParams<SearchParams>];

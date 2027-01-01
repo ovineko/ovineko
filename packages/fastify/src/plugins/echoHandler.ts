@@ -4,23 +4,7 @@ import fp from "fastify-plugin";
 
 import type { ServerOptions } from "../options";
 
-// oxlint-disable-next-line typescript/no-empty-interface
-interface EchoResponse extends Omit<
-  FastifyRequest,
-  | "compileValidationSchema"
-  | "getDecorator"
-  | "getValidationFunction"
-  | "is404"
-  | "log"
-  | "raw"
-  | "req"
-  | "routeOptions"
-  | "setDecorator"
-  | "socket"
-  | "validateInput"
-> {}
-
-const getEchoResponse = (req: FastifyRequest): EchoResponse => ({
+const getEchoResponse = (req: FastifyRequest) => ({
   body: req.body || "",
   headers: req.headers,
   host: req.host,

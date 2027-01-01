@@ -18,8 +18,8 @@ import {
 } from "./errorDispatchers";
 
 /**
- * Helper: capture the next unhandled rejection via process.on("unhandledRejection").
- * In Node/happy-dom, void Promise.reject() fires on process, not window.
+ * Helper: capture the next unhandled rejection via process.on("unhandledRejection"). In
+ * Node/happy-dom, void Promise.reject() fires on process, not window.
  */
 function captureUnhandledRejection(): Promise<unknown> {
   return new Promise((resolve) => {
@@ -191,7 +191,7 @@ describe("dispatchSyncRuntimeError", () => {
     handlers.push(spy);
     globalThis.addEventListener(debugSyncErrorEventType, spy);
     dispatchSyncRuntimeError();
-    expect(spy).toHaveBeenCalledOnce();
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it("passes an Error in event.detail.error", () => {
@@ -361,7 +361,7 @@ describe("dispatchStaticAsset404", () => {
 
   it("appends a script element to document.head", () => {
     dispatchStaticAsset404();
-    expect(appendSpy).toHaveBeenCalledOnce();
+    expect(appendSpy).toHaveBeenCalledTimes(1);
     const appended = appendSpy.mock.calls[0]![0] as HTMLScriptElement;
     expect(appended).toBeInstanceOf(HTMLScriptElement);
   });

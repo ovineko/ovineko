@@ -10,26 +10,38 @@ export interface MarkdownAlternateOptions {
 }
 
 export interface OvinekoDocsOptions {
-  /** docusaurus-plugin-copy-page-button. Default: true */
+  /**
+   * Docusaurus-plugin-copy-page-button. Default: true
+   */
   copyPageButton?: boolean;
 
-  /** Docusaurus future flags { faster: true, v4: true }. Default: true */
+  /**
+   * Docusaurus future flags { faster: true, v4: true }. Default: true
+   */
   future?: boolean | Record<string, boolean>;
 
-  /** @docusaurus/plugin-ideal-image. Default: false (requires sharp native module) */
+  /**
+   * @docusaurus/plugin-ideal-image. Default: false (requires sharp native module)
+   */
   idealImage?: boolean | IdealImageOptions;
 
-  /** docusaurus-plugin-llms + <link rel="alternate" href="/llms.txt"/> headTag. Default: true */
+  /**
+   * Docusaurus-plugin-llms + <link rel="alternate" href="/llms.txt"/> headTag. Default: true
+   */
   llms?: boolean | LlmsOptions;
 
-  /** Per-page <link rel="alternate" type="text/markdown"> + sitemap patching. Default: true */
+  /**
+   * Per-page <link rel="alternate" type="text/markdown"> + sitemap patching. Default: true
+   */
   markdownAlternate?: boolean | MarkdownAlternateOptions;
 
-  /** Umami analytics. Only injected in production. Default: disabled */
+  /**
+   * Umami analytics. Only injected in production. Default: disabled
+   */
   umami?: false | UmamiOptions;
 }
 
-export interface UmamiOptions {
+interface UmamiOptions {
   src: string;
   websiteId: string;
 }

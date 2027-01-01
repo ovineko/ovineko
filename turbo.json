@@ -1,36 +1,55 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["**/.env.*local"],
+  "globalDependencies": [
+    "**/.env.*local"
+  ],
+  "globalEnv": [
+    "CI",
+    "PORT",
+    "TZ"
+  ],
+  "globalPassThroughEnv": [
+    "DATAMITSU_FARM"
+  ],
   "tasks": {
     "build": {
-      "dependsOn": ["build:lib", "^build"],
+      "dependsOn": [
+        "build:lib",
+        "^build"
+      ],
       "outputs": [
         "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
         ".next/**",
         "!.next/cache/**"
       ]
     },
-    "website#build": {
-      "dependsOn": ["^build"],
-      "outputs": ["build/**"]
-    },
     "build:lib": {
-      "dependsOn": ["^build:lib"],
+      "dependsOn": [
+        "^build:lib"
+      ],
       "outputs": [
         "dist/**",
-        "dist-inline/**",
-        "dist-inline-trace/**",
         ".next/**",
         "!.next/cache/**"
       ]
     },
     "test": {
-      "dependsOn": ["^build:lib", "^build"],
-      "outputs": ["coverage/**"],
-      "cache": false
+      "cache": false,
+      "dependsOn": [
+        "^build:lib",
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "website#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "build/**"
+      ]
     }
-  },
-  "globalEnv": ["TZ", "PORT", "CI"]
+  }
 }

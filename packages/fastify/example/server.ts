@@ -19,4 +19,4 @@ fastify.get("/example", () => {
   return "example";
 });
 
-export { fastify, getSwaggerJSON, listen };
+export { getSwaggerJSON, listen };

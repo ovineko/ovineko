@@ -1,9 +1,12 @@
+import { createRequire } from "node:module";
 import { pino } from "pino";
 
 import type { ServerOptions } from "../options";
 import type { Logger } from "../types";
 
 import { getSafeOptions } from "../options.safe";
+
+const require = createRequire(import.meta.url);
 
 const stringify = (v: any): string | undefined => (v ? String(v) : undefined);
 
@@ -37,7 +40,7 @@ export const createLogger = (options: ServerOptions): Logger =>
         options: {
           colorize: true,
         },
-        target: "pino-pretty",
+        target: require.resolve("pino-pretty"),
       },
     }),
   });

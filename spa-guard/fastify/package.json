@@ -1,6 +1,6 @@
 {
   "name": "@ovineko/spa-guard-fastify",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Fastify plugin for spa-guard beacon endpoint and HTML cache handler with ETag/304",
   "keywords": [
     "spa",
@@ -46,20 +46,22 @@
   },
   "devDependencies": {
     "@ovineko/clean-pkg-json": "workspace:*",
-    "@ovineko/datamitsu-config": "workspace:*",
     "@ovineko/spa-guard": "workspace:*",
     "@ovineko/spa-guard-node": "workspace:*",
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-27",
-    "@types/node": "24.10.12",
-    "@vitest/coverage-v8": "4.1.5",
-    "tsdown": "0.22.0",
-    "vitest": "4.1.5"
+    "@shibanet0/datamitsu-config": "catalog:",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "tsdown": "0.23.12",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@ovineko/spa-guard": "workspace:*",
     "@ovineko/spa-guard-node": "workspace:*",
     "fastify": "^5 || ^4",
     "fastify-plugin": "^5 || ^4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "publishConfig": {
     "access": "public"
