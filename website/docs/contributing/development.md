@@ -67,7 +67,7 @@ The repository uses **pnpm workspaces** and **Turborepo** for build orchestratio
 - `packages/` - Utility packages (react-router, clean-pkg-json, datamitsu-config, fastify-base)
 - `website/` - This documentation site (Docusaurus)
 
-Each package is self-contained with its own `package.json`, `tsconfig.json`, `vitest.config.ts`, and `tsup.config.ts`.
+Each package has its own `package.json`. TypeScript packages also have a `tsconfig.json`, and packages that use Vitest or tsdown have the corresponding tool configuration.
 
 ## Git Hooks
 
